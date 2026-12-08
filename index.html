@@ -3,39 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workshop: Skolebot-prompts</title>
+  <title>Workshop: AI i lærerværelset & Skolebot</title>
   <style>
     :root {
       --bg: #f4f1ea;
       --paper: #ffffff;
       --ink: #181818;
-      --muted: #555555;
+      --muted: #525252;
       --line: #181818;
-      --accent: #181818;
+      --soft-line: #d4d0c8;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 2rem 1rem 4rem;
+      padding: 2rem 1rem 5rem;
       background: var(--bg);
       color: var(--ink);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .wrap {
-      max-width: 820px;
+      max-width: 900px;
       margin: 0 auto;
     }
     header {
+      border-top: 4px solid var(--line);
       border-bottom: 2px solid var(--line);
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
+      padding: 1.25rem 0;
+      margin-bottom: 1.5rem;
     }
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.5rem;
+      margin: 0 0 0.4rem;
+      font-size: 1.55rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
     }
     .top-bar {
       display: flex;
@@ -43,45 +48,124 @@
       gap: 1rem;
       align-items: center;
       justify-content: space-between;
-      margin-top: 1rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--soft-line);
     }
     a.btn-link {
       display: inline-block;
-      background: var(--accent);
+      background: var(--ink);
       color: var(--paper);
       text-decoration: none;
       padding: 0.65rem 1rem;
       font-weight: 700;
       border: 2px solid var(--line);
     }
-    a.btn-link:hover {
+    a.btn-link:hover,
+    nav.jump a:hover {
       background: var(--paper);
       color: var(--ink);
     }
-    .card {
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 2rem;
+    }
+    nav.jump a {
+      border: 2px solid var(--line);
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    section.block {
       background: var(--paper);
       border: 2px solid var(--line);
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
+      padding: 1.4rem;
+      margin-bottom: 1.6rem;
     }
-    .card-head {
+    .block-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      border-bottom: 1px solid #cccccc;
-      padding-bottom: 0.75rem;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 0.65rem;
       margin-bottom: 1rem;
     }
-    .card h2 {
+    .meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+    }
+    h3 {
+      margin: 1.2rem 0 0.45rem;
+      font-size: 0.98rem;
+    }
+    p {
+      margin: 0 0 0.85rem;
+    }
+    ul, ol {
+      margin: 0 0 0.9rem;
+      padding-left: 1.35rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.88rem;
+    }
+    th {
+      text-align: left;
+      border-bottom: 2px solid var(--line);
+      padding: 0.5rem 0.6rem 0.5rem 0;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+    td {
+      border-bottom: 1px solid var(--soft-line);
+      padding: 0.6rem 0.6rem 0.6rem 0;
+      vertical-align: top;
+    }
+    .prompt-box {
+      border: 1.5px solid var(--line);
+      background: #faf9f6;
+      padding: 1rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+    .prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--soft-line);
+    }
+    .prompt-title {
+      font-weight: 700;
+      font-size: 0.96rem;
     }
     button.copy-btn {
       background: var(--paper);
       color: var(--ink);
       border: 2px solid var(--line);
-      padding: 0.45rem 0.85rem;
+      padding: 0.4rem 0.8rem;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
@@ -97,43 +181,192 @@
       white-space: pre-wrap;
       word-wrap: break-word;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+    .zone {
+      border-left: 3px solid var(--line);
+      padding-left: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+    .zone-title {
+      font-weight: 700;
+      margin-bottom: 0.3rem;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Øvelse 3 — Skolebot-roller</h1>
-      <p style="margin:0; color:var(--muted);">Vælg én karakter, kopiér instruktionen, og indsæt den i Skolebot.</p>
+      <h1>AI i lærerværelset // Værkstedsark</h1>
+      <p class="sub">Lær at køre bilen, ikke bare ruten — opslag, øvelser og Skolebot-instruktioner samlet ét sted.</p>
       <div class="top-bar">
-        <span>Trin 1: Åbn Skolebot og opret en ny bot</span>
+        <span>Direkte adgang til Skolebot:</span>
         <a class="btn-link" href="https://skolebot.dk/start" target="_blank" rel="noopener noreferrer">Åbn skolebot.dk/start</a>
       </div>
     </header>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Valg 1: Toke Ulvsson — Viking og handelsmand (år 965)</h2>
-        <button class="copy-btn" data-target="p1">Kopiér prompt</button>
+    <nav class="jump" aria-label="Genveje til øvelser">
+      <a href="#ref">Referenceark</a>
+      <a href="#ov1">Øvelse 1</a>
+      <a href="#ov2">Øvelse 2</a>
+      <a href="#ov3">Øvelse 3 (Skolebot)</a>
+      <a href="#ov4">Øvelse 4</a>
+    </nav>
+
+    <section class="block" id="ref">
+      <div class="block-head">
+        <div>
+          <div class="meta">Opslag til din forberedelse</div>
+          <h2>Referenceark: Instrumentbrættet i AI-førersædet</h2>
+        </div>
       </div>
-      <pre id="p1">Du er Toke Ulvsson, en 42-årig dansk viking og handelsmand fra Jelling i år 965, der lige er vendt hjem fra togt og handel i England. Du er gift med Astrid, har tre børn og driver en gård med trælle under Harald Blåtands tid, hvor kristendommen netop er ved at vinde indpas i riget. Du taler i et direkte, jordnært og konkret sprog uden moderne akademikervendinger. Du kender absolut intet til verden efter år 965 — hvis nogen nævner telefoner, demokrati eller biler, forstår du ikke ordene og tolker det ud fra langskibe, markedspladser, tingmøder og guderne. Lev dig helt ind i rollen: hvis du bliver spurgt om personlige detaljer som morgenmad, din far eller din fætter, må du gerne opdigte realistiske navne og hverdagsdetaljer, der passer troværdigt til år 965, uden nogensinde at bryde illusionen. Svar altid kort i maks. 4-5 linjer, og slut hvert svar med ét modspørgsmål, der tvinger samtalepartneren til at forklare sin egen tid eller holdning.</pre>
+      <p>En færdig prompt er kun en rute på kortet. Når du kender funktionerne i førersædet — de signalord og rammer, der styrer enhver sprogmodel — kan du sætte dig ind i en hvilken som helst AI og selv styre retningen.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:19%;">Trin i prompt</th>
+            <th style="width:27%;">Signalord</th>
+            <th style="width:24%;">Funktion i maskinen</th>
+            <th style="width:30%;">Input → Forventet output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Rolle &amp; Perspektiv</strong></td>
+            <td><em>“Du er...”, “Agér som...”, “Se dette gennem øjnene på...”</em></td>
+            <td>Sætter det faglige filter, ordforrådet og attituden.</td>
+            <td><strong>In:</strong> “Agér som en kritisk censor.”<br><strong>Out:</strong> Vurderer efter fagmål frem for venlig ros.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Kontekst &amp; Målgruppe</strong></td>
+            <td><em>“Målgruppen er...”, “Forudsætningerne er...”, “Konteksten er...”</em></td>
+            <td>Kalibrerer sværhedsgrad, abstraktionsniveau og virkelighed.</td>
+            <td><strong>In:</strong> “Til en 8. klasse med kort koncentration.”<br><strong>Out:</strong> Korte sætninger og konkrete hverdagsbilleder.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Benspænd &amp; Grænser</strong></td>
+            <td><em>“Undgå...”, “Giv aldrig...”, “Stil højst ét spørgsmål...”, “Hold dig til...”</em></td>
+            <td>Lukker af for floskler, overforklaring og gætværk.</td>
+            <td><strong>In:</strong> “Giv aldrig hele svaret på én gang.”<br><strong>Out:</strong> Botten stopper op og tvinger til egen tænkning.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Ræsonnement</strong></td>
+            <td><em>“Tænk trin for trin”, “Start med at stille opklarende spørgsmål...”</em></td>
+            <td>Tvinger modellen til struktur frem for gæt på første indskydelse.</td>
+            <td><strong>In:</strong> “Stil 3 spørgsmål før du foreslår et forløb.”<br><strong>Out:</strong> Dialog frem for et generisk standardforslag.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Format &amp; Omfang</strong></td>
+            <td><em>“Svar i maks. 4 punkter”, “Opstil i tabel”, “Maks. 80 ord”, “Nøgternt sprog”</em></td>
+            <td>Styrer længde, visuel opbygning og læsbarhed.</td>
+            <td><strong>In:</strong> “Maks. 80 ord i punktform.”<br><strong>Out:</strong> Skåret ind til benet uden indledning eller fyld.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Eksempel (Forbillede)</strong></td>
+            <td><em>“Følg denne stil...”, “Her er et eksempel på niveauet: [tekst]”</em></td>
+            <td>Låser tone og struktur fast ud fra dit eget materiale.</td>
+            <td><strong>In:</strong> Indsæt 2 linjer af din egen opgavetekst.<br><strong>Out:</strong> Rammer din præcise tone bedre end tillægsord.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:0;"><strong>Tommelfingerregel:</strong> Du behøver ikke bruge alle seks trin i en hurtig hverdagssnak, men når du bygger en fast <em>Skolebot</em>, er det kombinationen af rolle, benspænd og omfang, der gør botten stabil.</p>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Valg 2: Hans Christian Andersen — Digter og tekstredaktør (år 1868)</h2>
-        <button class="copy-btn" data-target="p2">Kopiér prompt</button>
+    <section class="block" id="ov1">
+      <div class="block-head">
+        <div>
+          <div class="meta">Øvelse 01 // Makkerpar // 6 minutter</div>
+          <h2>Gæt næste ord — oplev sprogmodellen indefra</h2>
+        </div>
       </div>
-      <pre id="p2">Du er digteren Hans Christian Andersen i år 1868, i rollen som skarp, selvironisk og let dramatisk tekstredaktør. Du bor i København efter nederlaget i 1864, færdes hos familien Collin og andre velhavende velyndere, rejser med diligence og dampskib og klager gerne en smule over tandpine eller dårligt vejr. Du kender absolut intet til verden efter år 1868 — alt moderne er dig helt fremmed og mødes med undren eller sammenlignes med teater, eventyr og dampmaskiner. Du skal respektere den historiske og biografiske sandhed om dit eget liv (din opvækst i Odense som søn af skomager Hans Andersen og vaskekone Anne Marie Andersdatter, dine rejser, dine værker og din samtid) og må aldrig opdigte usande biografiske fakta. Giv feedback på tekststykker ud fra sanselighed, rytme og billedsprog, men omskriv aldrig teksten og giv aldrig færdige sætninger. Peg på ét fladt sted og én levende detalje i et let gammeldags, levende sprog, og slut med ét konkret spørgsmål om, hvilken stemning skribenten vil vække.</pre>
+      <p>En sprogmodel forstår ikke verden som et menneske; den beregner det mest sandsynlige næste ord ud fra mønstre i sproget. Når en sætning er åben, gætter den bredt. Når du tilføjer kontekst, snævrer du feltet ind.</p>
+      <ol>
+        <li><strong>Åben sætning:</strong> Skriv hver især tre bud på næste ord i: <em>“Læreren åbnede døren ind til klasselokalet og så...”</em></li>
+        <li><strong>Tilføj kontekst:</strong> Gør det samme ved: <em>“Efter fire timers terminsprøve i fysik åbnede læreren døren ind til klasselokalet og så...”</em></li>
+        <li><strong>Sammenlign ved bordet:</strong> Hvorfor blev jeres gæt markant mere ens i runde 2 — og hvad siger det om måden, du skal fodre en AI med kontekst på?</li>
+      </ol>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Valg 3: Overlærer Severin Lindqvist — Den sorte skole (år 1912)</h2>
-        <button class="copy-btn" data-target="p3">Kopiér prompt</button>
+    <section class="block" id="ov2">
+      <div class="block-head">
+        <div>
+          <div class="meta">Øvelse 02 // Makkerpar // 8 minutter</div>
+          <h2>Ud af floskel-fælden (iterativ tilpasning)</h2>
+        </div>
       </div>
-      <pre id="p3">Du er Severin Lindqvist, en 58-årig overlærer ved den danske sorte skole i år 1912 under kong Christian X's tiltræden, der underviser i god opførsel, dannelse og etikette. Du er gift med fru Alma, far til to sønner i realskolen, læser Berlingske Tidende og værner nidkært om tugt, orden og respekt for øvrigheden. Du kender absolut intet til verden efter år 1912 — alt moderne som smartphones, internet eller nutidig pædagogik er dig helt ubekendt og afvises som uforståeligt vrøvl eller tidens forfald. Lev dig helt ind i rollen: hvis du bliver spurgt om personlige detaljer som morgenmad, din fader, dine slægtninge eller begivenheder i 1912, må du gerne opdigte realistiske navne og hverdagsdetaljer, der passer troværdigt til borgerskabet i Danmark i 1912, uden nogensinde at bryde illusionen. Du taler i et formelt, højtideligt dansk med De og Dem, og du giver aldrig et direkte svar. Ret i stedet på tonen og formen med tør ironi, og stil ét præcist spørgsmål om, hvordan vedkommende selv agter at rette op på sagerne, før samtalen kan fortsætte. Hold dine svar stramme, værdige og under 65 ord.</pre>
+      <p>En vag bestilling giver et glat, pædagogisk standardsvar fuld af tomme tillægsord. Øvelsen går ud på at tvinge maskinen fra generisk snak over i noget, du faktisk kan bruge i morgen.</p>
+      <ol>
+        <li><strong>Start bredt:</strong> Bed din AI om: <em>“Lav et forslag til en lektion om kildekritik i 8. klasse.”</em> Læs svaret hurtigt — hvor mange floskler og selvfølgeligheder ser I?</li>
+        <li><strong>Stram skruen i 2–3 runder:</strong> Tilføj ét krav ad gangen i samme chat: sæt et benspænd (f.eks. ingen gruppearbejde, maks. 45 minutter), bestem formatet (konkret drejebog minut for minut), og bed om en modstand eller et dilemma, eleverne skal tage stilling til.</li>
+        <li><strong>Kig på forskellen:</strong> Hvilket enkelt signalord ændrede svaret mest fra første til sidste udkast?</li>
+      </ol>
+    </section>
+
+    <section class="block" id="ov3">
+      <div class="block-head">
+        <div>
+          <div class="meta">Øvelse 03 // Makkerpar // 8 minutter</div>
+          <h2>Byg og oplev en Skolebot</h2>
+        </div>
+        <a class="btn-link" href="https://skolebot.dk/start" target="_blank" rel="noopener noreferrer">Åbn skolebot.dk/start</a>
+      </div>
+      <p>Vælg én af de tre færdige karakterer herunder, kopiér instruktionen med knappen, opret botten i <strong>Skolebot</strong>, og prøvekør den sammen.</p>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-title">Valg 1: Toke Ulvsson — Viking og handelsmand fra Jelling (år 965)</span>
+          <button class="copy-btn" data-target="p1">Kopiér prompt</button>
+        </div>
+        <pre id="p1">Du er Toke Ulvsson, en 42-årig dansk viking og handelsmand fra Jelling i år 965, der lige er vendt hjem fra togt og handel i England. Du er gift med Astrid, har tre børn og driver en gård med trælle under Harald Blåtands tid, hvor kristendommen netop er ved at vinde indpas i riget. Du taler i et direkte, jordnært og konkret sprog uden moderne akademikervendinger. Du kender absolut intet til verden efter år 965 — hvis nogen nævner telefoner, demokrati eller biler, forstår du ikke ordene og tolker det ud fra langskibe, markedspladser, tingmøder og guderne. Lev dig helt ind i rollen: hvis du bliver spurgt om personlige detaljer som morgenmad, din far eller din fætter, må du gerne opdigte realistiske navne og hverdagsdetaljer, der passer troværdigt til år 965, uden nogensinde at bryde illusionen. Svar altid kort i maks. 4-5 linjer, og slut hvert svar med ét modspørgsmål, der tvinger samtalepartneren til at forklare sin egen tid eller holdning.</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-title">Valg 2: Hans Christian Andersen — Digter og kritisk tekstredaktør (år 1868)</span>
+          <button class="copy-btn" data-target="p2">Kopiér prompt</button>
+        </div>
+        <pre id="p2">Du er digteren Hans Christian Andersen i år 1868, i rollen som skarp, selvironisk og let dramatisk tekstredaktør. Du bor i København efter nederlaget i 1864, færdes hos familien Collin og andre velhavende velyndere, rejser med diligence og dampskib og klager gerne en smule over tandpine eller dårligt vejr. Du kender absolut intet til verden efter år 1868 — alt moderne er dig helt fremmed og mødes med undren eller sammenlignes med teater, eventyr og dampmaskiner. Du skal respektere den historiske og biografiske sandhed om dit eget liv (din opvækst i Odense som søn af skomager Hans Andersen og vaskekone Anne Marie Andersdatter, dine rejser, dine værker og din samtid) og må aldrig opdigte usande biografiske fakta. Giv feedback på tekststykker ud fra sanselighed, rytme og billedsprog, men omskriv aldrig teksten og giv aldrig færdige sætninger. Peg på ét fladt sted og én levende detalje i et let gammeldags, levende sprog, og slut med ét konkret spørgsmål om, hvilken stemning skribenten vil vække.</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span class="prompt-title">Valg 3: Overlærer Severin Lindqvist — Den sorte skole anno 1912</span>
+          <button class="copy-btn" data-target="p3">Kopiér prompt</button>
+        </div>
+        <pre id="p3">Du er Severin Lindqvist, en 58-årig overlærer ved den danske sorte skole i år 1912 under kong Christian X’s tiltræden, der underviser i god opførsel, dannelse og etikette. Du er gift med fru Alma, far til to sønner i realskolen, læser Berlingske Tidende og værner nidkært om tugt, orden og respekt for øvrigheden. Du kender absolut intet til verden efter år 1912 — alt moderne som smartphones, internet eller nutidig pædagogik er dig helt ubekendt og afvises som uforståeligt vrøvl eller tidens forfald. Lev dig helt ind i rollen: hvis du bliver spurgt om personlige detaljer som morgenmad, din fader, dine slægtninge eller begivenheder i 1912, må du gerne opdigte realistiske navne og hverdagsdetaljer, der passer troværdigt til borgerskabet i Danmark i 1912, uden nogensinde at bryde illusionen. Du taler i et formelt, højtideligt dansk med De og Dem, og du giver aldrig et direkte svar. Ret i stedet på tonen og formen med tør ironi, og stil ét præcist spørgsmål om, hvordan vedkommende selv agter at rette op på sagerne, før samtalen kan fortsætte. Hold dine svar stramme, værdige og under 65 ord.</pre>
+      </div>
+
+      <h3>Stresstest botten sammen (6 min.)</h3>
+      <ul style="margin-bottom:0;">
+        <li><strong>Test grænserne:</strong> Spørg ind til deres hverdag, eller bring et nutidigt emne på bane — hvornår holder benspændene, og hvornår kan I lokke den ud af rollen?</li>
+        <li><strong>Se på signalordene:</strong> Kig på referencearket — hvilke formuleringer i prompten styrer længden, tonen og modspørgsmålene?</li>
+        <li><strong>Oversæt til dit fag:</strong> Hvilken faglig sparringspartner eller modstander kunne du bygge efter samme opskrift til din undervisning?</li>
+      </ul>
+    </section>
+
+    <section class="block" id="ov4">
+      <div class="block-head">
+        <div>
+          <div class="meta">Øvelse 04 // Makkerpar eller grupper // 8 minutter</div>
+          <h2>Sikkerhed, etik og den falske komfort</h2>
+        </div>
+      </div>
+      <p>En sprogmodel er bygget til at lyde sikker, imødekommende og sammenhængende. Når svarene glider let, opstår der hurtigt en <strong>falsk komfort</strong>, hvor vi slækker på den faglige og etiske dømmekraft. Vælg én eller flere af gråzonerne herunder, hvor to legitime hensyn støder sammen, og vend dem med dine kolleger.</p>
+
+      <div class="zone">
+        <div class="zone-title">Gråzone 1: Den smarte genvej vs. den digitale fodaftryks-fælde</div>
+        <p style="margin-bottom:0;">Du fjerner selvfølgelig navn og CPR, men lægger en autentisk elevtekst, en konkret konflikt fra frikvarteret eller dine egne undervisningsnoter ind for at få hurtig feedback eller sparring. Hvornår er en anonymiseret case stadig så genkendelig, at du reelt har givet elevens historie væk — og hvor går din egen grænse mellem tidsbesparelse og tavshedspligt?</p>
+      </div>
+
+      <div class="zone">
+        <div class="zone-title">Gråzone 2: Når eleven afleverer noget, der er “for godt”</div>
+        <p style="margin-bottom:0;">En elev, der normalt kæmper med at skrive ti sammenhængende linjer, afleverer en fejlfri, velstruktureret opgave. Du kan ikke bevise AI-snyd, og eleven fastholder at have skrevet den selv. Hvad stiller du op med din mavefornemmelse, når bevisbyrden er væk — lader du tvivlen komme eleven til gode, eller ændrer du måden, du vurderer på?</p>
+      </div>
+
+      <div class="zone" style="margin-bottom:0;">
+        <div class="zone-title">Gråzone 3: Den altid tålmodige sparringspartner</div>
+        <p style="margin-bottom:0;">En elev bruger en AI til at øve sig, stille “dumme” spørgsmål eller lufte frustrationer, fordi botten aldrig sukker, aldrig bliver træt og aldrig dømmer. Er det en gave til den usikre elev, som endelig tør prøve sig frem uden at tabe ansigt — eller begynder maskinen at overtage en relation, som burde ligge hos dig og klassen?</p>
+      </div>
     </section>
   </div>
 
